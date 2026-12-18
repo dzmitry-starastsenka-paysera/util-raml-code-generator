@@ -154,7 +154,7 @@ class TypeDefinitionBuilder
     private function resolveResultItemsAlias(ResultTypeDefinition $type, array $scalarAliases)
     {
         $itemsType = $type->getItemsType();
-        if ($itemsType !== null && isset($scalarAliases[$itemsType])) {
+        if (is_string($itemsType) && isset($scalarAliases[$itemsType])) {
             $type->setItemsType($scalarAliases[$itemsType]['type']);
         }
     }
@@ -179,7 +179,7 @@ class TypeDefinitionBuilder
         }
 
         $itemsType = $property instanceof ArrayPropertyDefinition ? $property->getItemsType() : null;
-        if ($itemsType !== null && isset($scalarAliases[$itemsType])) {
+        if (is_string($itemsType) && isset($scalarAliases[$itemsType])) {
             $property->setItemsType($scalarAliases[$itemsType]['type']);
             $this->applyAliasConstants($property, $scalarAliases[$itemsType]);
         }
